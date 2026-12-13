@@ -230,6 +230,12 @@ details summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
 .door.open{position:relative}.dbonus{position:absolute;right:5px;top:5px;width:26px;height:26px;display:grid;place-items:center;background:#fffaf3;border:1.5px solid var(--edge);border-radius:9px;padding:2px}.dbx{display:block;font-weight:600;font-size:10.5px;color:var(--soft);margin-top:1px}.dbonus svg{display:block;width:100%;height:auto}
 .gcard.teasercard{width:min(620px,100%);text-align:center}.teasercard svg{display:block;width:100%;height:auto;border-radius:18px}
 .tzh{font:800 26px Quicksand,Nunito,sans-serif;margin:18px 0 0;padding:0!important;letter-spacing:.3px}
+.tzbear{transform:translateY(190px);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.tzbear.up{transform:translateY(-28px)}.tzsweat{opacity:0;transition:opacity .2s}.tzbear.oops .tzsweat{opacity:1}
+.tzbub{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center bottom;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}.tzbub.on{opacity:1;transform:scale(1)}
+.tzsign{cursor:pointer;outline:none}.tzsign:hover rect,.tzsign:focus-visible rect{fill:#fff4d8}.tzsign:focus-visible rect{stroke-width:3.4}
+.tzjump{animation:tzjump .5s ease 2}@keyframes tzjump{50%{transform:translateY(-10px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.tzbear,.tzbub{transition:none}.tzjump{animation:none}}
 .tsp{animation:tsp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes tsp{50%{opacity:.35;transform:scale(.8)}}
 .tnote{animation:tnote 2.2s ease-in-out infinite}@keyframes tnote{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-5px);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.tsp,.tnote{animation:none}}
@@ -373,6 +379,7 @@ function eyesAt(xs,y,m,col,style){return xs.map((x,i)=>{
   if(m==='excited')return`<ellipse class="eye" cx="${x}" cy="${y}" rx="4.4" ry="5.4" fill="${col}"/>${hl(1.5,-2,1.9)}${hl(-1.4,1.8,1)}`;
   if(m==='shy')return`<ellipse class="eye" cx="${x+(i?-1:1)}" cy="${y+3}" rx="3.4" ry="3.4" fill="${col}"/>`;
   if(m==='curious'){const big=i===1;return`<ellipse class="eye" cx="${x}" cy="${y}" rx="${big?4.6:3.5}" ry="${big?5.4:4.2}" fill="${col}"/>${hl(1.4,-1.8,big?1.8:1.3)}`}
+  if(m==='oops')return`<path d="${i?`M${x+4} ${y-4.5}L${x-3} ${y}L${x+4} ${y+4.5}`:`M${x-4} ${y-4.5}L${x+3} ${y}L${x-4} ${y+4.5}`}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(m==='shifty')return`<ellipse class="eye" cx="${x-2.6}" cy="${y+1.2}" rx="3.4" ry="3.4" fill="${col}"/><path d="M${x-5.8} ${y-2.2}h11.6" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
   if(m==='bored')return`<ellipse class="eye" cx="${x+1.6}" cy="${y+1.6}" rx="3.4" ry="2.6" fill="${col}"/><path d="M${x-5.5} ${y-.6}h11" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
   if(m==='drowsy')return`<path d="M${x-5.5} ${y+2.4}q5.5 3.2 11 0" fill="${col}" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -1260,20 +1267,32 @@ function teaserArt(){const T='#f3d58a',K='#4b3832',W='#c99a72',W2='#b5865f';
  <path d="M352 152q0 -30 22 -30t22 30z" fill="#a9d396" stroke="${K}" stroke-width="2.4"/><circle cx="374" cy="120" r="4" fill="#f8d58a" stroke="${K}" stroke-width="1.6"/>`;
  const plank=(y)=>`<rect x="36" y="${y}" width="528" height="26" rx="6" fill="${W}" stroke="${K}" stroke-width="2.4"/><path d="M60 ${y+9}h60M180 ${y+16}h44M330 ${y+9}h70M470 ${y+17}h50" stroke="${W2}" stroke-width="2" stroke-linecap="round"/>`;
  const post=(x)=>`<rect x="${x-9}" y="108" width="18" height="150" rx="4" fill="${W2}" stroke="${K}" stroke-width="2.4"/><path d="M${x-9} 116l9 -12l9 12" fill="${W2}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`;
- const sign=`<g transform="rotate(-4 470 196)"><rect x="418" y="180" width="104" height="38" rx="6" fill="#fffaf3" stroke="${K}" stroke-width="2.4"/><text x="470" y="197" text-anchor="middle" font-family="Quicksand,Nunito,sans-serif" font-weight="800" font-size="12" fill="${K}">KEEP OUT</text><text x="470" y="211" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="10" fill="#8a7a70">(please)</text></g>`;
+ const sign=`<g class="tzsign" role="button" tabindex="0" aria-label="Keep out sign. Tap it." transform="rotate(-4 470 196)"><rect x="418" y="180" width="104" height="38" rx="6" fill="#fffaf3" stroke="${K}" stroke-width="2.4"/><text x="470" y="197" text-anchor="middle" font-family="Quicksand,Nunito,sans-serif" font-weight="800" font-size="12" fill="${K}">KEEP OUT</text><text x="470" y="211" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="10" fill="#8a7a70">(please)</text></g>`;
  const nt=(d,x,y,big)=>`<g class="tnote" style="animation-delay:${d}s" transform="translate(${x} ${y})">${big?`<path d="M0 0v-18l12 -3v18" fill="none" stroke="#fffaf3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-3" cy="1" rx="6.5" ry="5.2" fill="#fffaf3"/><ellipse cx="9" cy="-2" rx="6.5" ry="5.2" fill="#fffaf3"/><path d="M0 0v-18l12 -3v18" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-3" cy="1" rx="4.6" ry="3.4" fill="${K}"/><ellipse cx="9" cy="-2" rx="4.6" ry="3.4" fill="${K}"/>`:`<path d="M0 0v-15q6 2 6 8" fill="none" stroke="#fffaf3" stroke-width="6" stroke-linecap="round"/><ellipse cx="-3" cy="1" rx="6.2" ry="5" fill="#fffaf3"/><path d="M0 0v-15q6 2 6 8" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-3" cy="1" rx="4.4" ry="3.2" fill="${K}"/>`}</g>`;
  const notes=nt(0,176,232,true)+nt(.7,160,196,false)+nt(1.3,188,178,false);
  const sweat=`<path d="M430 214q7 10 0 14q-7 -4 0 -14z" fill="#aecdf0" stroke="#fffaf3" stroke-width="5" paint-order="stroke"/><path d="M430 214q7 10 0 14q-7 -4 0 -14z" fill="#aecdf0" stroke="${K}" stroke-width="1.4"/>`;
  return`<svg viewBox="0 0 600 340" role="img" aria-label="Moki and Mochi standing in front of a fence wrapped in caution tape, pretending there is nothing behind it"><rect width="600" height="340" rx="22" fill="#f3e7db"/><circle cx="300" cy="120" r="120" fill="#fff4d8" opacity=".7"/>${sparks}${peek}
+ <g transform="translate(470 0)"><g id="tzBear" class="tzbear"><g transform="translate(0 196) scale(.7)">${animal({sp:'bear',ci:0,mood:'excited'})}</g><path class="tzsweat" d="M42 86q7 10 0 14q-7 -4 0 -14z" fill="#aecdf0" stroke="${K}" stroke-width="1.4"/></g></g>
  <rect x="0" y="252" width="600" height="88" fill="#cfe0bd"/><path d="M0 252q150 -12 300 0t300 0V262H0z" fill="#bcd3a8"/>
  ${post(70)}${post(300)}${post(530)}${plank(146)}${plank(200)}
  ${tape(40,140,560,236)}${tape(40,236,560,140)}${tape(30,182,570,188)}${sign}
  <ellipse cx="236" cy="306" rx="60" ry="9" fill="${K}" opacity=".08"/><ellipse cx="380" cy="306" rx="60" ry="9" fill="${K}" opacity=".08"/>
  <g transform="translate(236 302) scale(.78)">${animal({sp:'cat',ci:0,mood:'shifty'})}</g>
- <g transform="translate(380 302) scale(.78) scale(-1 1)">${animal({sp:'dog',ci:0,mood:'shoo'})}</g>
- ${notes}${sweat}</svg>`}
-function openTeaser(){const w=tgModal(`${teaserArt()}<h2 class="tzh">tinyrealm: coming soon</h2><p class="muted center" style="margin:4px 0 0">Moki and Mochi are definitely not hiding anything back there.</p>${advNow().m===11?`<button class="btn ghost" data-tz="adv" style="margin-top:14px">Missed advent doors? Open the calendar</button>`:''}`,'teasercard');
- w.addEventListener('click',e=>{if(e.target.closest('[data-tz=adv]')){w.remove();openAdvent()}});say('Nothing to see here! Nope. Nothing at all.',true)}
+ <g transform="translate(380 302) scale(.78) scale(-1 1)"><g id="tzMoki">${animal({sp:'dog',ci:0,mood:'shoo'})}</g></g>
+ ${notes}${sweat}
+ ${tzBub('tzB1',228,24,240,'Hi! I’m Mocha! I made tiny—',446,'r')}${tzBub('tzB2',262,150,240,'Mocha! They don’t know yet!',372,'d')}${tzBub('tzB3',330,30,136,'Oops, my bad!',440,'r')}</svg>`}
+function tzBub(id,x,y,w,t,tx,dir){const K='#4b3832';const tail=dir==='d'?`<path d="M${tx-9} ${y+34}l9 14l9 -14" fill="#fffaf3" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${tx-7} ${y+32}h14" stroke="#fffaf3" stroke-width="4"/>`:`<path d="M${x+w-2} ${y+12}l16 14l-16 2" fill="#fffaf3" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${x+w-2} ${y+13}v12" stroke="#fffaf3" stroke-width="4"/>`;
+ return`<g id="${id}" class="tzbub" aria-hidden="true"><rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="#fffaf3" stroke="${K}" stroke-width="2.4"/>${tail}<text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-family="Quicksand,Nunito,sans-serif" font-weight="800" font-size="14.5" fill="${K}">${t}</text></g>`}
+function tzPlay(w){if(w._tz)return;w._tz=1;const q=id=>w.querySelector('#'+id),bear=q('tzBear'),moki=q('tzMoki'),live=w.querySelector('.tzlive'),T=[];const at=(ms,f)=>T.push(setTimeout(()=>{if(document.body.contains(w))f()},ms));
+ const show=(id,on)=>q(id).classList.toggle('on',on);const sayL=t=>{if(live)live.textContent=t};
+ bear.querySelector('g').innerHTML=animal({sp:'bear',ci:0,mood:'excited'});bear.classList.remove('oops');bear.classList.add('up');
+ at(500,()=>{show('tzB1',true);sayL('Mocha the bear: Hi! I’m Mocha! I made tiny—')});
+ at(2700,()=>{show('tzB1',false);show('tzB2',true);moki.innerHTML=animal({sp:'dog',ci:0,mood:'excited'});moki.classList.add('tzjump');sayL('Moki: Mocha! They don’t know yet!')});
+ at(4900,()=>{show('tzB2',false);show('tzB3',true);moki.classList.remove('tzjump');moki.innerHTML=animal({sp:'dog',ci:0,mood:'shoo'});bear.querySelector('g').innerHTML=animal({sp:'bear',ci:0,mood:'oops'});bear.classList.add('oops');sayL('Mocha: Oops, my bad!')});
+ at(7100,()=>{show('tzB3',false);bear.classList.remove('up')});
+ at(7800,()=>{bear.classList.remove('oops');w._tz=0})}
+function openTeaser(){const w=tgModal(`${teaserArt()}<p class="tzlive sr" aria-live="polite"></p><h2 class="tzh">tinyrealm: coming soon</h2><p class="muted center" style="margin:4px 0 0">Moki and Mochi are definitely not hiding anything back there.</p>${advNow().m===11?`<button class="btn ghost" data-tz="adv" style="margin-top:14px">Missed advent doors? Open the calendar</button>`:''}`,'teasercard');
+ w.addEventListener('click',e=>{if(e.target.closest('[data-tz=adv]')){w.remove();openAdvent();return}if(e.target.closest('.tzsign'))tzPlay(w)});w.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.tzsign')){e.preventDefault();tzPlay(w)}});say('Nothing to see here! Nope. Nothing at all.',true)}
 function renderAdventBtn(){const b=$('#adventBtn');if(!b)return;const a=advNow();
  if(advTeaser()){b.hidden=false;if(!b.dataset.teaser){b.innerHTML=CONE_ICON;b.dataset.teaser='1'}b.setAttribute('aria-label','tinyrealm: coming soon');b.title='tinyrealm: coming soon';b.classList.remove('new');return}
  if(b.dataset.teaser){b.innerHTML=GIFT_ICON;delete b.dataset.teaser;b.setAttribute('aria-label','Advent calendar')}
