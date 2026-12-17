@@ -511,14 +511,14 @@ function pawArm(key,bi){const sp=SP[key],br=sp.br[bi]||sp.br[0],id='pa'+(CID++);
  return`<defs><clipPath id="${id}"><path d="${A}"/></clipPath></defs><path d="${A}" fill="${base}"/><g clip-path="url(#${id})">${pat}${tip?`<rect x="-20" y="-22" width="40" height="40" fill="${tip}"/>`:''}</g><path d="${A}" fill="none" ${SK(2.6)}/><path d="M-6 13v-8M6 13v-8" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`}
 
 const ITEMS=[
- {id:'mug',t:'decor',n:'Cocoa mug',p:4,d:'Steams while you work.'},
- {id:'cushion',t:'decor',n:'Big pillow',p:6,d:'Something soft to lean on.'},
- {id:'plant',t:'decor',n:'Monstera',p:8,d:'Grows a leaf every 3 sessions.'},
- {id:'rug',t:'decor',n:'Fluffy mat',p:10,d:'A pom-pom mat on your rug.'},
- {id:'lamp',t:'decor',n:'Floor lamp',p:12,d:'Glows when it’s dark out.'},
- {id:'painting',t:'decor',n:'Little painting',p:14,d:'Hills at golden hour.'},
- {id:'shelf',t:'decor',n:'Bookshelf',p:18,d:'Adds a book per hour studied.'},
- {id:'lights',t:'decor',n:'String lights',p:22,d:'Twinkle across the wall.'},
+ {id:'mug',t:'decor',n:'Cocoa mug',p:8,d:'Steams while you work.'},
+ {id:'cushion',t:'decor',n:'Big pillow',p:12,d:'Something soft to lean on.'},
+ {id:'plant',t:'decor',n:'Monstera',p:16,d:'Grows a leaf every 3 sessions.'},
+ {id:'rug',t:'decor',n:'Fluffy mat',p:20,d:'A pom-pom mat on your rug.'},
+ {id:'lamp',t:'decor',n:'Floor lamp',p:24,d:'Glows when it’s dark out.'},
+ {id:'painting',t:'decor',n:'Little painting',p:28,d:'Hills at golden hour.'},
+ {id:'shelf',t:'decor',n:'Bookshelf',p:36,d:'Adds a book per hour studied.'},
+ {id:'lights',t:'decor',n:'String lights',p:44,d:'Twinkle across the wall.'},
  {id:'xwreath',t:'decor',adv:12,n:'Wreath',p:0,d:'Hung with a little red bow.'},
  {id:'xstocking',t:'decor',adv:16,n:'Stocking',p:0,d:'Waiting for something sweet.'},
  {id:'xtree',t:'decor',adv:20,n:'Christmas tree',p:0,d:'The coziest corner of the room.'},
@@ -527,55 +527,55 @@ const ITEMS=[
  {id:'xlights',t:'decor',adv:'bonus',bd:17,n:'Fairy lights',p:0,d:'Twinkly lights for late-night studying.'},
  {id:'xgifts',t:'decor',adv:'bonus',bd:19,n:'Gift pile',p:0,d:'No peeking until Christmas!'},
  {id:'xginger',t:'decor',adv:'bonus',bd:21,n:'Gingerbread house',p:0,d:'Sweet enough to move into.'},
- {id:'globe',t:'decor',n:'Desk globe',p:25,d:'For big dreams.'},
- {id:'bow',t:'wear',sl:'side',n:'Hair bow',p:2,d:'A little dusty-rose bow.'},
- {id:'clips',t:'wear',sl:'side',n:'Star clips',p:2,d:'Two tiny stars for bright ideas.'},
- {id:'pearlclips',t:'wear',sl:'side',n:'Pearl clips',p:2,d:'Simple, sweet and shiny.'},
- {id:'daisy',t:'wear',sl:'side',n:'Tucked daisy',p:2,d:'Picked just for you.'},
- {id:'pencil',t:'wear',sl:'side',n:'Pencil',p:2,d:'Always ready to take notes.'},
- {id:'sprout',t:'wear',sl:'head',n:'Little sprout',p:2,d:'Growing a little every day.'},
- {id:'bowtie',t:'wear',sl:'neck',n:'Bow tie',p:2,d:'Dressed up for exam day.'},
- {id:'pearls',t:'wear',sl:'neck',n:'Pearl necklace',p:4,d:'A tiny touch of fancy.'},
- {id:'bandana',t:'wear',sl:'neck',n:'Bandana',p:3,d:'Soft sage and adventure-ready.'},
- {id:'scarf',t:'wear',sl:'neck',n:'Scarf',p:4,d:'For chilly study nights.'},
- {id:'glasses',t:'wear',sl:'face',n:'Round glasses',p:3,d:'For extra-careful reading.'},
- {id:'hearts',t:'wear',sl:'face',n:'Sunglasses',p:4,d:'Too cool for homework.'},
- {id:'beret',t:'wear',sl:'head',n:'Beret',p:4,d:'Very artsy, very chic.'},
- {id:'beanie',t:'wear',sl:'head',n:'Beanie',p:4,d:'Keeps little ears toasty.'},
- {id:'strawberry',t:'wear',sl:'head',n:'Strawberry beanie',p:5,d:'Berry cute and extra squishy.'},
- {id:'knitband',t:'wear',sl:'head',n:'Knit headband',p:4,d:'Cozy ears, cozy mind.'},
- {id:'cap',t:'wear',sl:'head',n:'Cap',p:4,d:'Off to the library.'},
- {id:'froghat',t:'wear',sl:'head',n:'Bucket hat',p:5,d:'For sunny study breaks.'},
- {id:'crown',t:'wear',sl:'head',n:'Flower crown',p:5,d:'Blooming with ideas.'},
- {id:'bunnyband',t:'wear',sl:'head',n:'Hairband',p:3,d:'Keeps the fluff in place.'},
- {id:'earmuffs',t:'wear',sl:'head',n:'Earmuffs',p:5,d:'Snow day approved.'},
- {id:'headphones',t:'wear',sl:'head',n:'Headphones',p:5,d:'Lo-fi and locked in.'},
- {id:'gradcap',t:'wear',sl:'head',n:'Graduation cap',p:8,d:'You’re going to make it!'},
- {id:'sweater',t:'wear',sl:'body',n:'Sweater',p:6,d:'Like a warm little hug.'},
- {id:'cardigan',t:'wear',sl:'body',n:'Cardigan',p:6,d:'Cozy librarian energy.'},
- {id:'overalls',t:'wear',sl:'body',n:'Overalls',p:7,d:'Ready for a garden day.'},
- {id:'raincoat',t:'wear',sl:'body',n:'Raincoat',p:7,d:'Puddles, here we come!'},
- {id:'backpack',t:'wear',sl:'back',n:'Backpack',p:6,d:'All packed for class.'},
- {id:'heartclip',t:'wear',sl:'side',n:'Heart clips',p:2,d:'A little love for your big brain.'},
- {id:'cloudclip',t:'wear',sl:'side',n:'Cloud clip',p:2,d:'Head in the clouds, in a good way.'},
- {id:'moonclip',t:'wear',sl:'side',n:'Moon clip',p:3,d:'For sleepy late-night study sessions.'},
- {id:'cherries',t:'wear',sl:'side',n:'Reya clip',p:3,d:'ok, broooo. iykyk.'},
- {id:'boba',t:'wear',sl:'side',n:'Boba tea',p:4,d:'Brain fuel, extra pearls.'},
- {id:'balloon',t:'wear',sl:'side',n:'Balloon',p:4,d:'Celebrating every little win.'},
- {id:'freckles',t:'wear',sl:'face',n:'Freckles',p:2,d:'Little sun kisses.'},
- {id:'monocle',t:'wear',sl:'face',n:'Monocle',p:5,d:'Hmm, very scholarly indeed.'},
- {id:'lacecollar',t:'wear',sl:'neck',n:'Lace collar',p:3,d:'Neat, sweet and ready for class.'},
- {id:'clover',t:'wear',sl:'neck',n:'Clover charm',p:3,d:'Four little leaves of good luck.'},
- {id:'nametag',t:'wear',sl:'neck',n:'Heart tag',p:4,d:'In case you get lost in a book.'},
- {id:'bunnyears',t:'wear',sl:'head',n:'Bunny ears',p:4,d:'Extra ears for extra listening.'},
- {id:'beeband',t:'wear',sl:'head',n:'Bee antennae',p:4,d:'Busy as a bee, buzzing with ideas.'},
- {id:'mushroom',t:'wear',sl:'head',n:'Mushroom cap',p:5,d:'A little forest friend.'},
- {id:'bakerhat',t:'wear',sl:'head',n:'Baker’s hat',p:5,d:'Whipping up big ideas.'},
- {id:'strawhat',t:'wear',sl:'head',n:'Straw hat',p:6,d:'Sunny reading in the park.'},
- {id:'stripes',t:'wear',sl:'body',n:'Striped tee',p:5,d:'Classic stripes, always cute.'},
- {id:'hoodie',t:'wear',sl:'body',n:'Hoodie',p:6,d:'Comfy enough for all-nighters.'},
- {id:'vest',t:'wear',sl:'body',n:'Sweater vest',p:7,d:'Top of the class energy.'},
- {id:'wings',t:'wear',sl:'back',n:'Fairy wings',p:8,d:'For flying through homework.'},
+ {id:'globe',t:'decor',n:'Desk globe',p:50,d:'For big dreams.'},
+ {id:'bow',t:'wear',sl:'side',n:'Hair bow',p:4,d:'A little dusty-rose bow.'},
+ {id:'clips',t:'wear',sl:'side',n:'Star clips',p:4,d:'Two tiny stars for bright ideas.'},
+ {id:'pearlclips',t:'wear',sl:'side',n:'Pearl clips',p:4,d:'Simple, sweet and shiny.'},
+ {id:'daisy',t:'wear',sl:'side',n:'Tucked daisy',p:4,d:'Picked just for you.'},
+ {id:'pencil',t:'wear',sl:'side',n:'Pencil',p:4,d:'Always ready to take notes.'},
+ {id:'sprout',t:'wear',sl:'head',n:'Little sprout',p:4,d:'Growing a little every day.'},
+ {id:'bowtie',t:'wear',sl:'neck',n:'Bow tie',p:4,d:'Dressed up for exam day.'},
+ {id:'pearls',t:'wear',sl:'neck',n:'Pearl necklace',p:8,d:'A tiny touch of fancy.'},
+ {id:'bandana',t:'wear',sl:'neck',n:'Bandana',p:6,d:'Soft sage and adventure-ready.'},
+ {id:'scarf',t:'wear',sl:'neck',n:'Scarf',p:8,d:'For chilly study nights.'},
+ {id:'glasses',t:'wear',sl:'face',n:'Arya’s glasses',p:6,d:'heyy, bashi'},
+ {id:'hearts',t:'wear',sl:'face',n:'Sunglasses',p:8,d:'Too cool for homework.'},
+ {id:'beret',t:'wear',sl:'head',n:'Beret',p:8,d:'Very artsy, very chic.'},
+ {id:'beanie',t:'wear',sl:'head',n:'Beanie',p:8,d:'Keeps little ears toasty.'},
+ {id:'strawberry',t:'wear',sl:'head',n:'Strawberry beanie',p:10,d:'Berry cute and extra squishy.'},
+ {id:'knitband',t:'wear',sl:'head',n:'Knit headband',p:8,d:'Cozy ears, cozy mind.'},
+ {id:'cap',t:'wear',sl:'head',n:'Cap',p:8,d:'Off to the library.'},
+ {id:'froghat',t:'wear',sl:'head',n:'Bucket hat',p:10,d:'For sunny study breaks.'},
+ {id:'crown',t:'wear',sl:'head',n:'Flower crown',p:10,d:'Blooming with ideas.'},
+ {id:'bunnyband',t:'wear',sl:'head',n:'Hairband',p:6,d:'Keeps the fluff in place.'},
+ {id:'earmuffs',t:'wear',sl:'head',n:'Earmuffs',p:10,d:'Snow day approved.'},
+ {id:'headphones',t:'wear',sl:'head',n:'Headphones',p:10,d:'Lo-fi and locked in.'},
+ {id:'gradcap',t:'wear',sl:'head',n:'Graduation cap',p:16,d:'You’re going to make it!'},
+ {id:'sweater',t:'wear',sl:'body',n:'Sweater',p:12,d:'Like a warm little hug.'},
+ {id:'cardigan',t:'wear',sl:'body',n:'Cardigan',p:12,d:'Cozy librarian energy.'},
+ {id:'overalls',t:'wear',sl:'body',n:'Overalls',p:14,d:'Ready for a garden day.'},
+ {id:'raincoat',t:'wear',sl:'body',n:'Raincoat',p:14,d:'Puddles, here we come!'},
+ {id:'backpack',t:'wear',sl:'back',n:'Backpack',p:12,d:'All packed for class.'},
+ {id:'heartclip',t:'wear',sl:'side',n:'Heart clips',p:4,d:'A little love for your big brain.'},
+ {id:'cloudclip',t:'wear',sl:'side',n:'Cloud clip',p:4,d:'Head in the clouds, in a good way.'},
+ {id:'moonclip',t:'wear',sl:'side',n:'Moon clip',p:6,d:'For sleepy late-night study sessions.'},
+ {id:'cherries',t:'wear',sl:'side',n:'Reya clip',p:6,d:'ok, broooo. iykyk.'},
+ {id:'boba',t:'wear',sl:'side',n:'Boba tea',p:8,d:'Brain fuel, extra pearls.'},
+ {id:'balloon',t:'wear',sl:'side',n:'Balloon',p:8,d:'Celebrating every little win.'},
+ {id:'freckles',t:'wear',sl:'face',n:'Freckles',p:4,d:'Little sun kisses.'},
+ {id:'monocle',t:'wear',sl:'face',n:'Monocle',p:10,d:'Hmm, very scholarly indeed.'},
+ {id:'lacecollar',t:'wear',sl:'neck',n:'Lace collar',p:6,d:'Neat, sweet and ready for class.'},
+ {id:'clover',t:'wear',sl:'neck',n:'Clover charm',p:6,d:'Four little leaves of good luck.'},
+ {id:'nametag',t:'wear',sl:'neck',n:'Heart tag',p:8,d:'In case you get lost in a book.'},
+ {id:'bunnyears',t:'wear',sl:'head',n:'Bunny ears',p:8,d:'Extra ears for extra listening.'},
+ {id:'beeband',t:'wear',sl:'head',n:'Bee antennae',p:8,d:'Busy as a bee, buzzing with ideas.'},
+ {id:'mushroom',t:'wear',sl:'head',n:'Mushroom cap',p:10,d:'A little forest friend.'},
+ {id:'bakerhat',t:'wear',sl:'head',n:'Baker’s hat',p:10,d:'Whipping up big ideas.'},
+ {id:'strawhat',t:'wear',sl:'head',n:'Straw hat',p:12,d:'Sunny reading in the park.'},
+ {id:'stripes',t:'wear',sl:'body',n:'Striped tee',p:10,d:'Classic stripes, always cute.'},
+ {id:'hoodie',t:'wear',sl:'body',n:'Hoodie',p:12,d:'Comfy enough for all-nighters.'},
+ {id:'vest',t:'wear',sl:'body',n:'Sweater vest',p:14,d:'Top of the class energy.'},
+ {id:'wings',t:'wear',sl:'back',n:'Fairy wings',p:16,d:'For flying through homework.'},
  {id:'snowclips',t:'wear',sl:'side',adv:1,n:'Snowflake clips',p:0,d:'No two are the same.'},
  {id:'plaidscarf',t:'wear',sl:'neck',adv:3,n:'Plaid scarf',p:0,d:'Toasty tartan for snowy walks.'},
  {id:'mittens',t:'wear',sl:'body',adv:5,n:'Red mittens',p:0,d:'Warm paws, happy heart.'},
@@ -613,7 +613,7 @@ const PERS={
  curious:{n:'Curious',d:'Full of questions and wonder',def:'curious',alt:'cheerful',hello:'Hi, I’m {n}! What are we learning today?',idle:['What’s on your list today?','Did you know octopuses have three hearts?','I wonder what we’ll learn next.'],pet:['Ooh! What was that for?','Hehe, do that again?','I like that!'],petShy:false}};
 const FEEL={cheerful:{n:'cheerful',lines:['What a nice day to learn things!']},proud:{n:'proud',lines:['We did so good! I’m proud of us.','Look at us go!']},excited:{n:'excited',lines:['What a big study day!','We’re on a roll!']},shy:{n:'shy',lines:['I’m glad you’re here.']},curious:{n:'curious',lines:['Ooh, what are we learning?','I wonder what’s next on your list.']},bored:{n:'a bit bored',lines:['Wanna study something? Even 15 minutes?','I’m a little bored… quiz me?']},lonely:{n:'lonely',lines:['I missed you.']},cozy:{n:'cozy',lines:['So cozy in here.','Perfect weather for studying.']},drowsy:{n:'drowsy',lines:['*yawn* Still here, promise.','Mm, maybe some tea?']},happy:{n:'happy',lines:[]},focus:{n:'focused',lines:[]},sleep:{n:'asleep',lines:[]},idle:{n:'calm',lines:[]}};
 const pers=()=>PERS[S.pers]||PERS.bubbly;
-const ACORN_CAP=100,ACORN_RESET=4;
+const ACORN_CAP=100,ACORN_RESET=4;var acResetNow=false;
 const SHARE_BASE='https://arpan-sheth.github.io/pawgress/';
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(x){try{x=String(x).replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(x))))}catch(e){return null}}
@@ -622,7 +622,7 @@ function cleanTg(t){if(!t||typeof t!=='object')return null;const T=+t.t,D=Math.f
 const LINES={idle:['Ready when you are.','Pick a length and I’ll grab my book.','Shall we study together?','Your planner is looking good.'],focus:['Reading right beside you.','You’ve got this.','One page at a time.','I’m right here.','Nice and steady.'],pause:'Taking a breather? Good idea.',back:'Welcome back! I kept our spot.',sleep:'Zzz… press Start and I’ll wake up.',brk:'Stretch, sip some water, look outside.'};
 const KEY='studybuddy.v1';
 const fresh=()=>({v:2,species:'cat',ci:0,name:'Mochi',acorns:4,owned:[],hidden:[],bg:'peach',bgs:['peach','rain'],sessions:[],tasks:[],decks:[],tests:[],run:null,dur:25,updated:0,welcomed:false,pos:{},snd:{vol:{}},music:'',userName:'',theme:{},garden:{open:false,seen:false,seeds:[],water:0,plots:Array(12).fill(null),picked:{},found:[]},advent:{year:0,opened:[]},exams:[],moodAsk:true,pers:'bubbly',lastSeen:0,love:0,tg:null});
-const norm=s=>{const o=Object.assign(fresh(),s||{});if(!PERS[o.pers])o.pers='bubbly';if(typeof o.lastSeen!=='number')o.lastSeen=0;o.love=Math.max(0,Math.min(3,Math.floor(+o.love||0)));o.tg=cleanTg(o.tg);if(!SP[o.species])o.species='cat';for(const k of['owned','hidden','bgs','sessions','tasks','decks','tests'])if(!Array.isArray(o[k]))o[k]=fresh()[k];if(!o.snd||typeof o.snd!=='object')o.snd={vol:{}};if(!o.snd.vol||typeof o.snd.vol!=='object')o.snd.vol={};if(typeof o.music!=='string')o.music='';if(typeof o.userName!=='string')o.userName='';if(!o.theme||typeof o.theme!=='object')o.theme={};if(!Array.isArray(o.exams))o.exams=[];if(typeof o.moodAsk!=='boolean')o.moodAsk=true;if(!o.advent||typeof o.advent!=='object'||!Array.isArray(o.advent.opened))o.advent={year:0,opened:[]};{const d={open:false,seen:false,seeds:[],water:0,plots:Array(12).fill(null),picked:{},found:[]},g=o.garden&&typeof o.garden==='object'?o.garden:{};o.garden=Object.assign(d,g);for(const k of['seeds','found'])if(!Array.isArray(o.garden[k]))o.garden[k]=[];if(!Array.isArray(o.garden.plots)||o.garden.plots.length!==12)o.garden.plots=Array(12).fill(null);if(!o.garden.picked||typeof o.garden.picked!=='object')o.garden.picked={};o.garden.water=Math.max(0,Math.min(5,+o.garden.water||0))}if(!o.pos||typeof o.pos!=='object'||Array.isArray(o.pos))o.pos={};if(!o.bgs.includes('peach'))o.bgs.push('peach','rain');return o};
+const norm=s=>{const o=Object.assign(fresh(),s||{});if(!PERS[o.pers])o.pers='bubbly';if(typeof o.lastSeen!=='number')o.lastSeen=0;o.love=Math.max(0,Math.min(3,Math.floor(+o.love||0)));o.tg=cleanTg(o.tg);if(!o.acReset1){if(o.welcomed&&o.acorns>0)acResetNow=true;o.acorns=0;o.love=0;o.acReset1=true}if(!SP[o.species])o.species='cat';for(const k of['owned','hidden','bgs','sessions','tasks','decks','tests'])if(!Array.isArray(o[k]))o[k]=fresh()[k];if(!o.snd||typeof o.snd!=='object')o.snd={vol:{}};if(!o.snd.vol||typeof o.snd.vol!=='object')o.snd.vol={};if(typeof o.music!=='string')o.music='';if(typeof o.userName!=='string')o.userName='';if(!o.theme||typeof o.theme!=='object')o.theme={};if(!Array.isArray(o.exams))o.exams=[];if(typeof o.moodAsk!=='boolean')o.moodAsk=true;if(!o.advent||typeof o.advent!=='object'||!Array.isArray(o.advent.opened))o.advent={year:0,opened:[]};{const d={open:false,seen:false,seeds:[],water:0,plots:Array(12).fill(null),picked:{},found:[]},g=o.garden&&typeof o.garden==='object'?o.garden:{};o.garden=Object.assign(d,g);for(const k of['seeds','found'])if(!Array.isArray(o.garden[k]))o.garden[k]=[];if(!Array.isArray(o.garden.plots)||o.garden.plots.length!==12)o.garden.plots=Array(12).fill(null);if(!o.garden.picked||typeof o.garden.picked!=='object')o.garden.picked={};o.garden.water=Math.max(0,Math.min(5,+o.garden.water||0))}if(!o.pos||typeof o.pos!=='object'||Array.isArray(o.pos))o.pos={};if(!o.bgs.includes('peach'))o.bgs.push('peach','rain');return o};
 let S=fresh();try{const r=localStorage.getItem(KEY);if(r)S=norm(JSON.parse(r))}catch(e){}
 let feelOv=null,petUntil=0,petAt=0,lastAct=Date.now();let drag=null,pv=null,tab='focus',ref=null,writing=false,pending=false,pushT=0,mood='',lineAt=0,happyUntil=0,audio=null,lastNight=null,offerBreak=false,pickDay=null,cv={mode:'list',deck:null},T=null,F=null,delArm=null;
 const now=()=>Date.now();
@@ -654,20 +654,20 @@ function ring(key,cur,interactive){const n=SP[key].br.length,arms=SP[key].br.map
 const BGS=[
  {id:'peach',n:'Peach room',p:0,wall:'#f2d6cc',stripe:'#eecabd',floor:'#d9a46f',floor2:'#c98f5a',rug:'#f3b9a6',cush:['#f2bfae','#fde3d8'],curtain:'#f6b9a0',win:'clock',dots:['#f2d6cc','#ecc3b6','#d9a46f','#c98a55','#fbefe9']},
  {id:'rain',n:'Rainy day',p:0,wall:'#d7deea',stripe:'#ccd4e2',floor:'#b5875f',floor2:'#a37450',rug:'#b6c5de',cush:['#d9e1ef','#eef2f8'],win:'rain',dots:['#d7deea','#c3cddf','#b5875f','#9c7150','#eef2f8']},
- {id:'sakura',n:'Sakura',p:15,wall:'#f7dde5',stripe:'#f2d0db',floor:'#e3bf98',floor2:'#d4ab82',rug:null,cush:['#f4c9d7','#fbe3ea'],curtain:'#f8c4d5',win:'sakura',dots:['#f7dde5','#f2c8d6','#e3bf98','#d3a77f','#fcecf1']},
- {id:'sage',n:'Sage studio',p:15,wall:'#dfe8d6',stripe:'#d5e0ca',floor:'#c9a27e',floor2:'#b78e6b',rug:'#b4d4a0',cush:['#dfe9d3','#f2f6ec'],win:'sage',dots:['#dfe8d6','#cddcc0','#c9a27e','#b08665','#f1f5ec']},
- {id:'forest',n:'Forest cabin',p:20,wall:'#d6b68e',stripe:null,floor:'#7d5a43',floor2:'#684834',rug:'#c8604c',cush:['#dfbf95','#f0d9b9'],win:'forest',dots:['#d6b68e','#c9a67b','#7d5a43','#5e4232','#efdcbf']},
- {id:'snow',n:'Snow day',p:20,wall:'#e6e3f0',stripe:'#dcd8ea',floor:'#c7a383',floor2:'#b48e6d',rug:'#f7f5fc',rugDash:'#c9c5e8',cush:['#dddcf0','#f1f0fa'],curtain:'#cbd0f0',win:'snow',dots:['#e6e3f0','#d6d2e8','#c7a383','#b08868','#ffffff']},
- {id:'cafe',n:'Café corner',p:25,wall:'#eedabe',stripe:null,floor:'#6f4e3a',floor2:'#5c3f2e',rug:'#c98a74',cush:['#e4c9a8','#f4e3cc'],curtain:'#e9b46a',win:'cafe',dots:['#eedabe','#dfc39f','#6f4e3a','#5a3e2e','#f3e3cc']},
- {id:'dusk',n:'Lavender dusk',p:25,wall:'#e5dcef',stripe:'#dcd1ea',floor:'#bf9a86',floor2:'#ab8672',rug:'#d4c5ee',cush:['#e3dbf3','#f4f0fb'],curtain:'#cdb5e6',win:'dusk',dots:['#e5dcef','#d6c8ea','#bf9a86','#a98371','#f4effa']},
- {id:'beach',n:'Beach house',p:25,wall:'#dcecf0',stripe:'#d2e6eb',floor:'#e6cba4',floor2:'#d6b68b',rug:'#a7d3d9',cush:['#a7d3d9','#e6f4f5'],curtain:'#f6dcc0',win:'beach',dots:['#dcecf0','#a7d3d9','#e6cba4','#f3a3a0','#fffaf3']},
- {id:'library',n:'Cozy library',p:30,wall:'#e2c9b6',stripe:null,floor:'#7d5a43',floor2:'#684834',rug:'#a9b98f',cush:['#b9c99f','#e5ecd7'],curtain:'#a98a96',win:'library',dots:['#e2c9b6','#a98a96','#7d5a43','#a9b98f','#f3e6d6']},
- {id:'berry',n:'Strawberry café',p:25,wall:'#fbe4e3',stripe:null,floor:'#efd3b6',floor2:'#e0bd9b',rug:'#f5b5bb',cush:['#f5b5bb','#fde8e7'],curtain:'#f5b5bb',win:'berry',dots:['#fbe4e3','#f5b5bb','#efd3b6','#9fcf8d','#fffaf3']},
- {id:'autumn',n:'Autumn nook',p:20,wall:'#f1dcc3',stripe:'#ecd0b2',floor:'#b8835c',floor2:'#a4704a',rug:'#dc9267',cush:['#e9a46f','#f8dabb'],curtain:'#d98b5f',win:'autumn',dots:['#f1dcc3','#dc9267','#b8835c','#c9625c','#f8dabb']},
- {id:'clouds',n:'Cloud castle',p:30,wall:'#e1eafb',stripe:null,floor:'#cdd8f1',floor2:'#b9c7e7',rug:'#fbe3ee',cush:['#f7cfdc','#fff3f7'],curtain:'#cfdcf6',win:'rainbow',dots:['#e1eafb','#cdd8f1','#fbe3ee','#f8d58a','#ffffff']},
- {id:'matcha',n:'Matcha tea room',p:25,wall:'#efe8d4',stripe:null,floor:'#d3d8a8',floor2:'#bcc48f',rug:null,cush:['#9fb88a','#dbe6c8'],win:'bamboo',dots:['#efe8d4','#d3d8a8','#9fb88a','#7a6a58','#fbf7ec']},
+ {id:'sakura',n:'Sakura',p:30,wall:'#f7dde5',stripe:'#f2d0db',floor:'#e3bf98',floor2:'#d4ab82',rug:null,cush:['#f4c9d7','#fbe3ea'],curtain:'#f8c4d5',win:'sakura',dots:['#f7dde5','#f2c8d6','#e3bf98','#d3a77f','#fcecf1']},
+ {id:'sage',n:'Sage studio',p:30,wall:'#dfe8d6',stripe:'#d5e0ca',floor:'#c9a27e',floor2:'#b78e6b',rug:'#b4d4a0',cush:['#dfe9d3','#f2f6ec'],win:'sage',dots:['#dfe8d6','#cddcc0','#c9a27e','#b08665','#f1f5ec']},
+ {id:'forest',n:'Forest cabin',p:40,wall:'#d6b68e',stripe:null,floor:'#7d5a43',floor2:'#684834',rug:'#c8604c',cush:['#dfbf95','#f0d9b9'],win:'forest',dots:['#d6b68e','#c9a67b','#7d5a43','#5e4232','#efdcbf']},
+ {id:'snow',n:'Snow day',p:40,wall:'#e6e3f0',stripe:'#dcd8ea',floor:'#c7a383',floor2:'#b48e6d',rug:'#f7f5fc',rugDash:'#c9c5e8',cush:['#dddcf0','#f1f0fa'],curtain:'#cbd0f0',win:'snow',dots:['#e6e3f0','#d6d2e8','#c7a383','#b08868','#ffffff']},
+ {id:'cafe',n:'Café corner',p:50,wall:'#eedabe',stripe:null,floor:'#6f4e3a',floor2:'#5c3f2e',rug:'#c98a74',cush:['#e4c9a8','#f4e3cc'],curtain:'#e9b46a',win:'cafe',dots:['#eedabe','#dfc39f','#6f4e3a','#5a3e2e','#f3e3cc']},
+ {id:'dusk',n:'Lavender dusk',p:50,wall:'#e5dcef',stripe:'#dcd1ea',floor:'#bf9a86',floor2:'#ab8672',rug:'#d4c5ee',cush:['#e3dbf3','#f4f0fb'],curtain:'#cdb5e6',win:'dusk',dots:['#e5dcef','#d6c8ea','#bf9a86','#a98371','#f4effa']},
+ {id:'beach',n:'Beach house',p:50,wall:'#dcecf0',stripe:'#d2e6eb',floor:'#e6cba4',floor2:'#d6b68b',rug:'#a7d3d9',cush:['#a7d3d9','#e6f4f5'],curtain:'#f6dcc0',win:'beach',dots:['#dcecf0','#a7d3d9','#e6cba4','#f3a3a0','#fffaf3']},
+ {id:'library',n:'Cozy library',p:60,wall:'#e2c9b6',stripe:null,floor:'#7d5a43',floor2:'#684834',rug:'#a9b98f',cush:['#b9c99f','#e5ecd7'],curtain:'#a98a96',win:'library',dots:['#e2c9b6','#a98a96','#7d5a43','#a9b98f','#f3e6d6']},
+ {id:'berry',n:'Strawberry café',p:50,wall:'#fbe4e3',stripe:null,floor:'#efd3b6',floor2:'#e0bd9b',rug:'#f5b5bb',cush:['#f5b5bb','#fde8e7'],curtain:'#f5b5bb',win:'berry',dots:['#fbe4e3','#f5b5bb','#efd3b6','#9fcf8d','#fffaf3']},
+ {id:'autumn',n:'Autumn nook',p:40,wall:'#f1dcc3',stripe:'#ecd0b2',floor:'#b8835c',floor2:'#a4704a',rug:'#dc9267',cush:['#e9a46f','#f8dabb'],curtain:'#d98b5f',win:'autumn',dots:['#f1dcc3','#dc9267','#b8835c','#c9625c','#f8dabb']},
+ {id:'clouds',n:'Cloud castle',p:60,wall:'#e1eafb',stripe:null,floor:'#cdd8f1',floor2:'#b9c7e7',rug:'#fbe3ee',cush:['#f7cfdc','#fff3f7'],curtain:'#cfdcf6',win:'rainbow',dots:['#e1eafb','#cdd8f1','#fbe3ee','#f8d58a','#ffffff']},
+ {id:'matcha',n:'Matcha tea room',p:50,wall:'#efe8d4',stripe:null,floor:'#d3d8a8',floor2:'#bcc48f',rug:null,cush:['#9fb88a','#dbe6c8'],win:'bamboo',dots:['#efe8d4','#d3d8a8','#9fb88a','#7a6a58','#fbf7ec']},
  {id:'xmas',adv:24,n:'Holiday cabin',p:0,wall:'#ead6bf',stripe:'#e3ccb1',floor:'#8a6347',floor2:'#77533a',rug:'#c9625c',rugDash:'#f6efe4',cush:['#d9726b','#f1c9c2'],curtain:'#c9625c',win:'xmas',dots:['#ead6bf','#c9625c','#7fa88a','#8a6347','#e8c77a']},
- {id:'starry',n:'Starry loft',p:30,wall:'#2c3358',stripe:null,floor:'#5b4a5e',floor2:'#4b3d4f',rug:'#6b5c96',cush:['#9d95cc','#b8b1e0'],curtain:'#4a4580',win:'starry',dots:['#2c3358','#232949','#5b4a5e','#463a4b','#d6d2f0']}];
+ {id:'starry',n:'Starry loft',p:60,wall:'#2c3358',stripe:null,floor:'#5b4a5e',floor2:'#4b3d4f',rug:'#6b5c96',cush:['#9d95cc','#b8b1e0'],curtain:'#4a4580',win:'starry',dots:['#2c3358','#232949','#5b4a5e','#463a4b','#d6d2f0']}];
 const FC='#5b4640';
 const kf=(x,y,s=1,c=FC)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-3.6" cy="0" r="1.3" fill="${c}"/><circle cx="3.6" cy="0" r="1.3" fill="${c}"/><path d="M-1.4 1.6q1.4 1.3 2.8 0" fill="none" stroke="${c}" stroke-width=".9" stroke-linecap="round"/><ellipse cx="-6.2" cy="2.1" rx="1.8" ry="1" fill="#f19c9c" opacity=".75"/><ellipse cx="6.2" cy="2.1" rx="1.8" ry="1" fill="#f19c9c" opacity=".75"/></g>`;
 const qpt=(x1,y1,cx,cy,x2,y2,t)=>[(1-t)**2*x1+2*(1-t)*t*cx+t*t*x2,(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2];
@@ -901,7 +901,7 @@ function vStats(){const st=stats(),td=today(),days=Array.from({length:7},(_,i)=>
  <div class="week">${days.map((d,i)=>`<div><b>${mins[i]||''}</b><i style="height:${(mins[i]/mx*100).toFixed(0)}%"></i>${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'narrow'})}</div>`).join('')}</div>
  <h3>Subjects, last 30 days</h3>${subs.length?subs.map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><span><i style="width:${(v/smx*100).toFixed(0)}%"></i></span><b>${v} min</b></div>`).join(''):'<p class="muted">Add a subject when you start a session to see it here.</p>'}
  ${S.tests.length?`<h3>Recent tests</h3><ul class="list">${S.tests.slice(-5).reverse().map(t=>`<li><span class="s">${esc(t.deck)}<br><span class="muted">${new Date(t.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></span><span class="m">${t.score}/${t.total}</span></li>`).join('')}</ul>`:''}
- <h3>Log time</h3><form data-form="manual"><p class="muted" style="margin:-4px 0 6px">Studied away from the timer? Add it here.</p><div class="row"><input id="mMin" type="number" min="5" max="60" inputmode="numeric" placeholder="Min (5–60)" required style="flex:0 1 120px"><input id="mSub" list="subjList3" maxlength="60" placeholder="Subject"></div><datalist id="subjList3">${subjects().map(s=>`<option value="${esc(s)}">`).join('')}</datalist><button class="btn sm" type="submit">Log session</button></form>
+ <h3>Log time</h3><form data-form="manual"><p class="muted" style="margin:-4px 0 6px">Studied away from the timer? Add it here for your stats. Logged time doesn’t earn acorns.</p><div class="row"><input id="mMin" type="number" min="5" max="60" inputmode="numeric" placeholder="Min (5–60)" required style="flex:0 1 120px"><input id="mSub" list="subjList3" maxlength="60" placeholder="Subject"></div><datalist id="subjList3">${subjects().map(s=>`<option value="${esc(s)}">`).join('')}</datalist><button class="btn sm" type="submit">Log session</button></form>
  ${S.sessions.length?`<details><summary>Session history</summary><ul class="list">${S.sessions.slice(-30).reverse().map(s=>`<li><span class="s">${esc(s.subject||'Study session')}<br><span class="muted">${new Date(s.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${s.src==='manual'?' · logged':''}</span></span><span class="m">${s.min} min · +${s.earned}</span><button class="x" data-act="delSession" data-id="${s.id}" aria-label="Remove entry">×</button></li>`).join('')}</ul></details>`:''}`}
 
 /* ---------- Customize ---------- */
@@ -1011,7 +1011,7 @@ function renderAll(){mood=computeMood();scene();$('#acorns').textContent=S.acorn
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 function chime(){try{if(!audio)return;const t=audio.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.18);g.gain.linearRampToValueAtTime(.16,t+i*.18+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.18+1.2);o.connect(g).connect(audio.destination);o.start(t+i*.18);o.stop(t+i*.18+1.3)})}catch(e){}}
 function earn(n,msg){if(n<=0)return;S.acorns+=n;happyUntil=now()+3200;toast(`+${n} acorn${n>1?'s':''}${msg?' · '+msg:''}`)}
-function logSession(min,subject,src,done){const earned=reward(min,done);S.sessions.push({id:uid(),at:now(),min,subject:subject||'',src,earned,full:!!done&&src==='timer'});if(S.sessions.length>500)S.sessions=S.sessions.slice(-500);earn(earned);return earned}
+function logSession(min,subject,src,done){const earned=src==='manual'?0:reward(min,done);S.sessions.push({id:uid(),at:now(),min,subject:subject||'',src,earned,full:!!done&&src==='timer'});if(S.sessions.length>500)S.sessions=S.sessions.slice(-500);earn(earned);return earned}
 function finish(done){const r=S.run;if(!r)return;S.run=null;
  if(r.kind==='break'){say('Break’s over. Ready for another round?');offerBreak=false;chime();if(done)gardenBreakDone()}
  else{const mm=done?r.dur:Math.floor((r.dur*60000-(r.paused!=null?r.paused:Math.max(0,r.endAt-now())))/60000);
@@ -1421,6 +1421,7 @@ advRegrant();applyTheme();renderMusic();renderAll();{const ex=nextExam(),k=ex&&d
 function acornWarn(){return S.acorns>=80?`<p class="acwarn">You have <b>${S.acorns}</b> acorns. Over ${ACORN_CAP} resets to ${ACORN_RESET} the next time you open Pawgress, so treat ${esc(buddyName())} in Customize!</p>`:''}
 function capAcorns(){if(!S.welcomed||!(S.acorns>ACORN_CAP))return false;const was=S.acorns;S.acorns=ACORN_RESET;save();renderAll();
  setTimeout(()=>{toast(`You had ${was} acorns, over the ${ACORN_CAP} limit, so they reset to ${ACORN_RESET}.`);say(`Oh no, our acorn pile got too big and tumbled over! We’re back to ${ACORN_RESET}. Spend them before you hit ${ACORN_CAP} next time!`,true)},1200);return true}
+if(acResetNow){acResetNow=false;save();renderAll();setTimeout(()=>{toast('Fresh start! Everyone’s acorns were reset to 0.');say('New season, fresh acorns! Let’s earn them back by studying.',true)},1400)}
 capAcorns();
 {const touch=()=>{S.lastSeen=now();try{const raw=localStorage.getItem(KEY);if(!raw)return;const o=JSON.parse(raw);o.lastSeen=S.lastSeen;localStorage.setItem(KEY,JSON.stringify(o))}catch(x){}};touch();addEventListener('pagehide',touch);document.addEventListener('visibilitychange',()=>{if(document.hidden)touch()})}
 {const L=readLink(location.hash);if(L){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}setTimeout(()=>handleLink(L,true),S.welcomed?700:0)}}
