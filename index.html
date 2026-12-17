@@ -964,7 +964,7 @@ function spendLove(p){S.love=(S.love||0)+p;let g=0;while(S.love>=LOVE_EVERY){S.l
 function loveMeter(){const h=f=>`<svg viewBox="-11 -11 22 19" width="22" height="19" aria-hidden="true"><path d="M0 6c-7 -5 -10 -9 -8 -13c2 -4 7 -4 8 0c1 -4 6 -4 8 0c2 4 -1 8 -8 13z" fill="${f?'#f3a3a0':'#fffaf3'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
  return `<div class="lovem" role="group" aria-label="${esc(buddyName())}’s happiness: ${S.love} of ${LOVE_EVERY}"><div class="lovehearts">${[0,1,2,3].map(i=>h(i<S.love)).join('')}</div><p><b>${esc(buddyName())}’s happiness</b>Every ${LOVE_EVERY} acorns you spend on ${esc(buddyName())} fills the hearts, then ${esc(buddyName())} gives you ${LOVE_GIFT} acorns back.</p></div>`}
 let pendingJoin=null,evShown='';
-function evToday(){const d=new Date(now()),m=d.getMonth(),dd=d.getDate();return m===11&&dd===18?{id:'sweater',key:'sweater-'+d.getFullYear()}:m===0&&dd===4?{id:'pj',key:'pj-'+d.getFullYear()}:null}
+function evToday(){const d=new Date(now()),m=d.getMonth(),dd=d.getDate();return m===11&&dd===19?{id:'sweater',key:'sweater-'+d.getFullYear()}:m===0&&dd===4?{id:'pj',key:'pj-'+d.getFullYear()}:null}
 function giveWear(id){if(!S.owned.includes(id))S.owned.push(id);S.hidden=S.hidden.filter(x=>x!==id);const it=ITEMS.find(i=>i.id===id);if(it&&it.sl==='body')S.hidden=Array.from(new Set(S.hidden.concat(ITEMS.filter(i=>i.sl==='body'&&i.id!==id&&S.owned.includes(i.id)).map(i=>i.id))))}
 function checkEvent(){const e=evToday();if(!e||!S.welcomed||S.gifts.includes(e.key)||evShown===e.key||document.querySelector('.tgpick,.welcome'))return;evShown=e.key;
  const prev=(acc)=>`<div class="evprev">${animal({sp:S.species,ci:S.ci,mood:'happy',acc})}</div>`;
